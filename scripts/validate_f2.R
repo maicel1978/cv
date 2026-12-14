@@ -12,11 +12,20 @@ stopifnot(length(draft$experience) == 6L)
 stopifnot(length(draft$education) == 5L)
 stopifnot(length(draft$skills) == 4L)
 stopifnot(length(draft$languages) == 3L)
+stopifnot(length(draft$awards) == 2L)
+stopifnot(length(draft$publications) == 3L)
+stopifnot(!is.null(draft$editorial))
 
-final <- suppressWarnings(load_cv_data(mode = "final"))
-stopifnot(inherits(final, "cv_data"))
-stopifnot(identical(final$mode, "final"))
-stopifnot(length(final$experience) == 0L)
-stopifnot(length(final$education) == 0L)
+final_error <- tryCatch(
+  {
+    load_cv_data(mode = "final")
+    NULL
+  },
+  error = function(e) conditionMessage(e)
+)
+stopifnot(
+  !is.null(final_error),
+  grepl("nombre profesional aún no está confirmado", final_error, fixed = TRUE)
+)
 
 message("F2: carga y filtros básicos correctos. El render HTML/PDF aún debe verificarse.")

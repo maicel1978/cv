@@ -4,10 +4,12 @@
 
 Generar una versión del CV internacional a partir de los datos estructurados, sin sustituir todavía el documento original `cv_wfp_en.Rmd`.
 
-## Archivos añadidos
+## Archivos añadidos o ampliados
 
 - `R/load_cv_data.R`: carga los archivos YAML, resuelve los IDs incluidos en el perfil y aplica filtros de estado y visibilidad.
 - `data/skills.yml`: habilidades e idiomas trasladados desde el CV actual.
+- `data/experience.yml` y `data/education.yml`: incluyen los logros y la tesis que estaban en el CV original.
+- `profiles/international.yml`: contiene la selección de secciones y el texto editorial propio del perfil internacional.
 - `cv_wfp_en_yaml.Rmd`: primera plantilla dinámica basada en el perfil `international`.
 - `scripts/validate_f2.R`: comprobaciones básicas de carga y selección.
 
@@ -16,9 +18,9 @@ Los textos trasladados desde el CV anterior conservan `status: por_verificar`. S
 ## Modos de salida
 
 - `draft`: permite registros `confirmado`, `documentado_no_verificado` y `por_verificar`, siempre que su visibilidad sea `public`. La plantilla imprime una advertencia visible de borrador.
-- `final`: incluye exclusivamente registros con `status: confirmado` y visibilidad `public`.
+- `final`: incluye exclusivamente registros con `status: confirmado` y visibilidad `public`. Además, bloquea la generación si el nombre profesional no está confirmado.
 
-El modo `final` puede producir secciones vacías mientras no se verifiquen los datos. Es un comportamiento deliberado: no se debe convertir información no verificada en un CV final por conveniencia.
+El modo `final` está deliberadamente bloqueado con los datos actuales. No debe producirse un documento que parezca definitivo mientras la identidad profesional y los datos siguen pendientes de revisión.
 
 ## Ejecución desde RStudio
 
@@ -44,27 +46,19 @@ rmarkdown::render(
 )
 ```
 
-Generar versión final (solo registros confirmados):
-
-```r
-rmarkdown::render(
-  "cv_wfp_en_yaml.Rmd",
-  output_file = "cv_wfp_en_final.html",
-  params = list(mode = "final")
-)
-```
-
 Convertir a PDF después de revisar el HTML:
 
 ```r
 pagedown::chrome_print("cv_wfp_en_draft.html")
 ```
 
+La ejecución en modo `final` se habilitará cuando el nombre profesional esté confirmado y el contenido editorial y los registros que se quieran publicar hayan sido revisados.
+
 ## Limitaciones conocidas antes de aceptar F2
 
 1. No se ha verificado todavía el render HTML/PDF ni la paginación en el entorno RStudio del usuario.
 2. La plantilla dinámica debe compararse visualmente con `cv_wfp_en.Rmd`; no se presupone equivalencia de diseño.
-3. El resumen profesional inicial continúa en el Rmd y deberá trasladarse a YAML en una iteración posterior para completar la separación entre datos y presentación.
+3. La plantilla y el perfil internacional ya separan el texto editorial del motor de presentación, pero faltan revisiones de contenido y diseño.
 4. Las publicaciones son solo una selección mínima del CV anterior, no el inventario bibliográfico completo.
 5. No hay importación automática desde bioestadisticaedu.com en esta fase.
 6. No se incorpora IA ni servicios externos.

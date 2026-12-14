@@ -25,15 +25,7 @@ rmarkdown::render(
 )
 ```
 
-El modo `draft` muestra una advertencia visible porque los registros importados todavía requieren verificación. El modo `final` solo incluye registros confirmados:
-
-```r
-rmarkdown::render(
-  "cv_wfp_en_yaml.Rmd",
-  output_file = "cv_wfp_en_final.html",
-  params = list(mode = "final")
-)
-```
+El modo `draft` muestra una advertencia visible porque los registros importados todavía requieren verificación. El modo `final` solo incluye registros confirmados y permanece bloqueado hasta confirmar el nombre profesional.
 
 Ver `docs/F2_IMPLEMENTATION.md` para instrucciones, limitaciones y criterios de aceptación.
 
