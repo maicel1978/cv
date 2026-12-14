@@ -1,0 +1,47 @@
+# Skills and languages transcribed from the current CV.
+# Review wording and proficiency levels before using a final CV.
+skills:
+  - id: household-surveys-nutrition
+    label: "Household surveys & nutrition"
+    description: "HCES analysis, apparent intake, food composition crosswalks, EAR cut-point, fortification scenario modelling"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: statistics
+    label: "Statistics"
+    description: "Design-based inference for complex samples, clinical prediction models, sample size, randomisation, statistical analysis plans"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: reproducible-workflows
+    label: "Reproducible workflows"
+    description: "R (survey, srvyr, tidyverse), Quarto, Git/GitHub; Python; LaTeX"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: capacity-strengthening
+    label: "Capacity strengthening"
+    description: "E-learning, curriculum design, teaching"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+
+languages:
+  - id: spanish
+    language: "Spanish"
+    proficiency: "native"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: english
+    language: "English"
+    proficiency: "working knowledge"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: portuguese
+    language: "Portuguese"
+    proficiency: "basic"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
