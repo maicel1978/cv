@@ -1,0 +1,26 @@
+# Perfil de selección; todavía no genera documentos.
+profile:
+  id: international
+  label: "International general"
+  description: "Perfil internacional general; selección provisional."
+  include:
+    experience:
+      - wfp-consultancy-2026
+      - cecmed-clinical-trials-reviewer
+      - ensap-assistant-professor
+      - cencec-statistical-analysis
+      - mission-jose-gregorio-hernandez
+      - cecam-lecturer
+    education:
+      - phd-medical-sciences
+      - specialist-biostatistics-second-degree
+      - specialist-biostatistics-first-degree
+      - msc-health-informatics
+      - doctor-of-medicine
+  selection_policy:
+    require_status:
+      - confirmado
+    exclude_visibility:
+      - private
+      - restricted
+  note: "No es todavía un perfil de producción: la mayoría de los registros siguen por verificar."
