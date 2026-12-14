@@ -1,8 +1,14 @@
-# Perfil de selección; todavía no genera documentos.
+# Perfil editorial y de selección para la versión internacional.
 profile:
   id: international
   label: "International general"
   description: "Perfil internacional general; selección provisional."
+  editorial:
+    headline: "Biostatistician & Epidemiologist · Reproducible quantitative evidence for public health, nutrition and clinical research"
+    summary: "Medical doctor and biostatistician (second-degree specialist, PhD in Medical Sciences) with 20 years turning complex health data into decision-ready evidence. Recent WFP work: analysis of a national household income and expenditure survey to estimate apparent micronutrient intake and model large-scale food fortification scenarios, delivered as a reproducible R pipeline and an e-learning platform. Background in clinical trial statistics and regulatory review."
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
   include:
     experience:
       - wfp-consultancy-2026
@@ -17,10 +23,17 @@ profile:
       - specialist-biostatistics-first-degree
       - msc-health-informatics
       - doctor-of-medicine
+    awards:
+      - hombres-de-ciencia-2021
+      - edusoft-grand-prize-2003
+    publications:
+      - ai-knowledge-cuban-health-professionals-2026
+      - clinical-prediction-models-covid-2023
+      - policosanol-metabolic-syndrome-2020
   selection_policy:
     require_status:
       - confirmado
     exclude_visibility:
       - private
       - restricted
-  note: "No es todavía un perfil de producción: la mayoría de los registros siguen por verificar."
+  note: "Los textos editoriales y los registros importados siguen pendientes de verificación."
