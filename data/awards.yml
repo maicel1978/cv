@@ -1,0 +1,20 @@
+# Reconocimientos candidatos extraídos del CV actual.
+awards:
+  - id: hombres-de-ciencia-2021
+    name: '"Hombres de Ciencia" seal'
+    organization: "National Health Workers' Union"
+    year: 2021
+    description: "For the evaluation of medicines and vaccine candidates during COVID-19"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: edusoft-grand-prize-2003
+    name: "Grand Prize, Edusoft; mention, National Annual Health Award; Student Researcher Award"
+    organization: null
+    year: 2003
+    description: "For SiMed, case-simulation software for medical training"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+    notes:
+      - "Separar en registros independientes y verificar denominación, entidad otorgante y alcance de cada reconocimiento."
