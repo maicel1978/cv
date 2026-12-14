@@ -1,21 +1,54 @@
 # CV · Maicel E. Monzón-Pérez
 
-Plantilla `pagedown::html_resume` (la misma del CV anterior), con fuente única en R Markdown.
+Repositorio para mantener datos curriculares estructurados y generar distintas versiones del CV.
+
+## CV original
+
+Se conserva la plantilla anterior como referencia:
 
 ```r
-rmarkdown::render("cv_wfp_en.Rmd")          # → cv_wfp_en.html
-pagedown::chrome_print("cv_wfp_en.html")    # → cv_wfp_en.pdf (usa Chrome/Chromium; sin conexión)
+rmarkdown::render("cv_wfp_en.Rmd")
+pagedown::chrome_print("cv_wfp_en.html")
 ```
 
-| Archivo | Variante | Uso |
+## Generación desde datos YAML (F2 en desarrollo)
+
+La nueva plantilla `cv_wfp_en_yaml.Rmd` consume los datos de `data/` y el perfil `profiles/international.yml`.
+
+```r
+source("scripts/validate_f2.R")
+
+rmarkdown::render(
+  "cv_wfp_en_yaml.Rmd",
+  output_file = "cv_wfp_en_draft.html",
+  params = list(mode = "draft")
+)
+```
+
+El modo `draft` muestra una advertencia visible porque los registros importados todavía requieren verificación. El modo `final` solo incluye registros confirmados:
+
+```r
+rmarkdown::render(
+  "cv_wfp_en_yaml.Rmd",
+  output_file = "cv_wfp_en_final.html",
+  params = list(mode = "final")
+)
+```
+
+Ver `docs/F2_IMPLEMENTATION.md` para instrucciones, limitaciones y criterios de aceptación.
+
+## Fuentes y responsabilidades
+
+- `data/*.yml` es la fuente operativa que consume el generador.
+- [bioestadisticaedu.com/experience](https://bioestadisticaedu.com/experience/) y [bioestadisticaedu.com/publication](https://bioestadisticaedu.com/publication/) son fuentes externas de referencia para contrastar y actualizar experiencia y publicaciones.
+- En F2 no se hace scraping ni sincronización automática. La importación futura deberá ser explícita, revisable y no sobrescribir datos confirmados sin aprobación.
+- Los datos públicos del sitio no se consideran automáticamente verificados: cada registro conserva su estado y procedencia.
+
+## Perfiles previstos
+
+| Perfil | Orientación | Estado |
 |---|---|---|
-| `cv_wfp_en.Rmd` | L1 delante (encuestas, nutrición, fortificación) | WFP, UNICEF, FAO, GAIN, GNC |
-| _pendiente_ `cv_trials_en.Rmd` | L2 delante (ensayos clínicos, regulación) | OPS/OMS, CRO, freelance |
+| `international` | Nutrición, encuestas, fortificación y experiencia internacional | En desarrollo |
+| `trials_regulation` | Ensayos clínicos, bioestadística y evaluación regulatoria | Futuro |
 
-Estilo: `custom.css` (colores y ancho de la barra lateral). Foto: `photo.jpg`.
-Fechas y títulos: tomados de bioestadisticaedu.com/experience (fuente de verdad).
-
-## Por confirmar antes de enviar
-- [ ] Nivel de inglés (hoy: «working knowledge») y de portugués («basic»).
-- [ ] Título exacto del puesto WFP (hoy: «Consultant, Programme Policy (Nutrition)»).
-- [ ] Que el CV quepa en 2 páginas al imprimir; si no, quitar la última publicación.
+No se incorpora IA ni servicios externos al proceso de generación en F2. La adaptación asistida de contenido podrá evaluarse en una fase posterior, siempre con revisión humana.
