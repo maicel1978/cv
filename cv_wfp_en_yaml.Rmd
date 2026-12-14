@@ -82,9 +82,9 @@ Experience {data-icon=suitcase}
 ```{r experience, results='asis', echo=FALSE}
 for (x in cv$experience) {
   period <- if (is.null(x$end)) paste0(x$start, "–present") else if (identical(x$start, x$end)) as.character(x$start) else paste(x$start, x$end, sep = "–")
-  cat("\n### ", x$role, "\n", x$organization, " · ", period, "\n", sep = "")
-  if (!is.null(x$location) && nzchar(x$location)) cat(" · ", x$location, sep = "")
-  cat("\n")
+  meta <- c(x$organization, period, x$location)
+  meta <- meta[!vapply(meta, is.null, logical(1))]
+  cat("\n### ", x$role, "\n", paste(meta, collapse = " · "), "\n", sep = "")
   if (length(x$highlights)) {
     cat("\n")
     for (h in x$highlights) cat("- ", h, "\n", sep = "")
