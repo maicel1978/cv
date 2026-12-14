@@ -1,0 +1,28 @@
+schema_version: "0.1"
+
+controlled_values:
+  status:
+    - confirmado
+    - documentado_no_verificado
+    - por_verificar
+    - pendiente
+    - no_publicable
+  visibility:
+    - public
+    - private
+    - restricted
+
+record_rules:
+  required_fields:
+    - id
+    - status
+    - visibility
+    - source
+  notes:
+    - "confirmado exige una fuente verificable y revisada por el usuario."
+    - "documentado_no_verificado indica que existe un documento fuente, pero aún no se ha comprobado su exactitud."
+    - "por_verificar identifica datos importados de una versión previa del CV o de otra fuente no contrastada."
+    - "pendiente se usa cuando falta el dato o la decisión."
+    - "no_publicable impide su inclusión en salidas públicas."
+    - "La visibilidad public no equivale a confirmación factual."
+    - "Los datos privados no deben incorporarse a este repositorio público."
