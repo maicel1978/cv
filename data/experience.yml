@@ -7,6 +7,11 @@ experience:
     location: "Santo Domingo"
     start: "2026"
     end: "2026"
+    highlights:
+      - "Delivered early the feasibility assessment of the 2018 National Household Income and Expenditure Survey (ENGIH) for nutrition analysis, and extended it to an advanced micronutrient intake analysis."
+      - "Built a reproducible R pipeline (survey design, paired differences between scenarios with confidence intervals) estimating the potential contribution of national standards, WHO-recommended levels and rice fortification to iron, folate, zinc and vitamin A adequacy."
+      - "Detected that one survey section records weights rather than consumed quantities, preventing a biased intake estimate."
+      - "Designed and deployed an e-learning platform with modular R code, scripts and question banks (https://fortificacion.netlify.app); presented results to WFP teams and partners."
     status: por_verificar
     visibility: public
     source: "cv_wfp_en.Rmd"
@@ -19,6 +24,8 @@ experience:
     location: "Havana"
     start: "2023"
     end: null
+    highlights:
+      - "Critical evaluation of clinical trial protocols and results for regulatory decisions."
     status: por_verificar
     visibility: public
     source: "cv_wfp_en.Rmd"
@@ -30,6 +37,8 @@ experience:
     location: "Havana"
     start: "2022"
     end: null
+    highlights:
+      - "Statistical methods for public health; design and conduct of clinical trials."
     status: por_verificar
     visibility: public
     source: "cv_wfp_en.Rmd"
@@ -39,6 +48,8 @@ experience:
     location: "Havana"
     start: "2013"
     end: "2022"
+    highlights:
+      - "Statistical analysis plans, sample size, randomisation and analyses for efficacy and safety trials of medicines and biotechnology products."
     status: por_verificar
     visibility: public
     source: "cv_wfp_en.Rmd"
@@ -48,6 +59,8 @@ experience:
     location: "Venezuela"
     start: "2010"
     end: "2013"
+    highlights:
+      - "Statistician of the national Comprehensive Study of Persons with Disabilities; led research design and conduct at the National Centre of Medical Genetics."
     status: por_verificar
     visibility: public
     source: "cv_wfp_en.Rmd"
@@ -57,6 +70,8 @@ experience:
     location: "Havana"
     start: "2003"
     end: "2010"
+    highlights:
+      - "Advanced courses on artificial intelligence in health sciences; predictive models for epidemiological analysis."
     status: por_verificar
     visibility: public
     source: "cv_wfp_en.Rmd"
