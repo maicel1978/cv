@@ -1,0 +1,64 @@
+# Experiencia candidata extraída del CV actual. Verificar fechas, cargos,
+# instituciones y descripciones contra fuentes documentales.
+experience:
+  - id: wfp-consultancy-2026
+    role: "Consultant, Programme Policy (Nutrition)"
+    organization: "World Food Programme, Dominican Republic Country Office"
+    location: "Santo Domingo"
+    start: "2026"
+    end: "2026"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+    notes:
+      - "Confirmar título contractual exacto y fechas."
+      - "Confirmar alcance y formulación de los productos descritos."
+  - id: cecmed-clinical-trials-reviewer
+    role: "Clinical Trials Reviewer"
+    organization: "Centre for State Control of Medicines, Equipment and Medical Devices (CECMED)"
+    location: "Havana"
+    start: "2023"
+    end: null
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+    notes:
+      - "Precisar que la función comprende revisión de protocolos e informes finales de estudios clínicos, si corresponde."
+  - id: ensap-assistant-professor
+    role: "Assistant Professor of Biostatistics"
+    organization: "National School of Public Health (ENSAP)"
+    location: "Havana"
+    start: "2022"
+    end: null
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: cencec-statistical-analysis
+    role: "Head of Statistical Analysis"
+    organization: "National Coordinating Centre for Clinical Trials (CENCEC)"
+    location: "Havana"
+    start: "2013"
+    end: "2022"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: mission-jose-gregorio-hernandez
+    role: "Statistician and Head of Research"
+    organization: "Dr. José Gregorio Hernández Mission"
+    location: "Venezuela"
+    start: "2010"
+    end: "2013"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: cecam-lecturer
+    role: "Lecturer"
+    organization: "Centre for Cybernetics Applied to Medicine (CECAM)"
+    location: "Havana"
+    start: "2003"
+    end: "2010"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+    notes:
+      - "El CV actual incluye una aclaración temática entre paréntesis; confirmar si describe el cargo o actividades puntuales."
