@@ -1,0 +1,44 @@
+# Datos maestros iniciales.
+# IMPORTANTE: los registros proceden del CV actual y son candidatos, no una
+# verificación independiente. Revisar status y source antes de usar en un CV.
+schema_version: "0.1"
+
+identity:
+  full_name:
+    value: "Maicel Eugenio Monzón Pérez"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+    note: "Confirmar forma preferida en español e inglés."
+  professional_name:
+    value: "Maicel E. Monzón-Pérez"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  email:
+    value: "maicel.monzon@gmail.com"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  website:
+    value: "https://bioestadisticaedu.com"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  github:
+    value: "https://github.com/maicel1978"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  orcid:
+    value: null
+    status: pendiente
+    visibility: public
+    source: null
+    note: "No incorporar el identificador que aparece en el CV actual hasta verificar que corresponde al usuario."
+  location:
+    value: "Havana, Cuba"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+    note: "Confirmar ubicación y formulación pública vigente."
