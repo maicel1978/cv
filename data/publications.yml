@@ -1,0 +1,31 @@
+# Lista mínima provisional: el CV actual no contiene la bibliografía completa.
+# No usar como inventario bibliográfico definitivo.
+publications:
+  - id: ai-knowledge-cuban-health-professionals-2026
+    title: "Knowledge and attitudes about artificial intelligence in Cuban health professionals and students"
+    venue: "Lecture Notes in Networks and Systems 1526, Springer"
+    year: 2026
+    doi: "10.1007/978-3-031-99699-3_4"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+    notes:
+      - "Verificar autores, título, volumen y DOI en la fuente editorial."
+  - id: clinical-prediction-models-covid-2023
+    title: "Estado y tendencias en la investigación sobre modelos de predicción clínica para la estratificación del riesgo de severidad en pacientes confirmados de Covid-19"
+    venue: "Revista Habanera de Ciencias Médicas 22(1)"
+    year: 2023
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+    notes:
+      - "Completar autores, DOI/URL y datos bibliográficos."
+  - id: policosanol-metabolic-syndrome-2020
+    title: "Effects of policosanol in patients with metabolic syndrome: a six-month study"
+    venue: "Journal of Endocrinology and Metabolism 10(2):36–44"
+    year: 2020
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+    notes:
+      - "Completar autores y DOI/URL."
