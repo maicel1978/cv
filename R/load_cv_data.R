@@ -14,7 +14,7 @@ load_cv_data <- function(
 
   required_files <- c(
     "master.yml", "experience.yml", "education.yml",
-    "publications.yml", "awards.yml"
+    "publications.yml", "awards.yml", "skills.yml"
   )
   missing <- file.path(data_dir, required_files)
   missing <- missing[!file.exists(missing)]
@@ -31,6 +31,7 @@ load_cv_data <- function(
   education <- read_yaml(file.path(data_dir, "education.yml"))$education
   publications <- read_yaml(file.path(data_dir, "publications.yml"))$publications
   awards <- read_yaml(file.path(data_dir, "awards.yml"))$awards
+  skills_doc <- read_yaml(file.path(data_dir, "skills.yml"))
   profile <- read_yaml(profile_file)$profile
 
   if (is.null(profile$id) || is.null(profile$include)) {
@@ -55,10 +56,11 @@ load_cv_data <- function(
     if (!is.list(records)) {
       stop("La colección '", collection, "' no es una lista.", call. = FALSE)
     }
+    ids <- unlist(ids, use.names = FALSE)
     available_ids <- vapply(records, function(x) {
       if (is.null(x$id)) NA_character_ else as.character(x$id)
     }, character(1))
-    unknown <- setdiff(unlist(ids, use.names = FALSE), available_ids)
+    unknown <- setdiff(ids, available_ids)
     if (length(unknown)) {
       stop(
         "El perfil referencia IDs inexistentes en ", collection, ": ",
@@ -66,7 +68,7 @@ load_cv_data <- function(
         call. = FALSE
       )
     }
-    selected <- records[match(unlist(ids, use.names = FALSE), available_ids)]
+    selected <- records[match(ids, available_ids)]
     selected[vapply(selected, is_eligible, logical(1))]
   }
 
@@ -86,6 +88,11 @@ load_cv_data <- function(
       identical(entry$visibility, "public") &&
       !is.null(entry$value)
   }, logical(1))]
+
+  eligible_aux <- function(x) {
+    if (is.null(x) || !length(x)) return(list())
+    x[vapply(x, is_eligible, logical(1))]
+  }
 
   if (mode == "final") {
     empty_sections <- names(selected)[vapply(selected, length, integer(1)) == 0L]
@@ -107,7 +114,9 @@ load_cv_data <- function(
       experience = selected$experience,
       education = selected$education,
       publications = selected$publications,
-      awards = selected$awards
+      awards = selected$awards,
+      skills = eligible_aux(skills_doc$skills),
+      languages = eligible_aux(skills_doc$languages)
     ),
     class = "cv_data"
   )
