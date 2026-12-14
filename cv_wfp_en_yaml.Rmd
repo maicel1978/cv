@@ -1,0 +1,124 @@
+---
+title: "Maicel E. Monzón-Pérez — CV"
+author: Maicel E. Monzón-Pérez
+date: "`r Sys.Date()`"
+params:
+  mode: "draft"
+output:
+  pagedown::html_resume:
+    self_contained: true
+    css: [resume, custom.css]
+---
+
+```{r setup, include=FALSE}
+source("R/load_cv_data.R")
+cv <- load_cv_data(mode = params$mode)
+
+value_of <- function(key, default = NULL) {
+  entry <- cv$identity[[key]]
+  if (is.null(entry) || is.null(entry$value)) default else entry$value
+}
+
+cv_name <- value_of("professional_name", value_of("full_name", "CV"))
+cv_email <- value_of("email")
+cv_website <- value_of("website")
+cv_github <- value_of("github")
+cv_location <- value_of("location")
+cv_orcid <- value_of("orcid")
+```
+
+Aside
+================================================================================
+
+![Maicel E. Monzón-Pérez](photo.jpg){width=75%}
+
+Contact {#contact}
+--------------------------------------------------------------------------------
+
+```{r contact, results='asis', echo=FALSE}
+if (!is.null(cv_email)) cat("- <i class='fa fa-envelope'></i> ", cv_email, "\n", sep = "")
+if (!is.null(cv_website)) cat("- <i class='fa fa-globe'></i> [bioestadisticaedu.com](", cv_website, ")\n", sep = "")
+if (!is.null(cv_github)) cat("- <i class='fa fa-github'></i> [github.com/maicel1978](", cv_github, ")\n", sep = "")
+if (!is.null(cv_orcid)) cat("- <i class='fa fa-id-card'></i> ORCID [", cv_orcid, "](https://orcid.org/", cv_orcid, ")\n", sep = "")
+if (!is.null(cv_location)) cat("- <i class='fa fa-map-marker'></i> ", cv_location, "\n", sep = "")
+```
+
+Skills {#skills}
+--------------------------------------------------------------------------------
+
+```{r skills, results='asis', echo=FALSE}
+for (x in cv$skills) {
+  cat("- **", x$label, ":** ", x$description, "\n", sep = "")
+}
+```
+
+Languages {#languages}
+--------------------------------------------------------------------------------
+
+```{r languages, results='asis', echo=FALSE}
+for (x in cv$languages) {
+  cat("- ", x$language, ": ", x$proficiency, "\n", sep = "")
+}
+```
+
+Disclaimer {#disclaimer}
+--------------------------------------------------------------------------------
+
+```{r draft-warning, results='asis', echo=FALSE}
+if (cv$mode == "draft") {
+  cat("**DRAFT — includes information pending verification. Do not submit as a final CV.**\n\n")
+}
+cat("Last updated on ", format(Sys.Date(), "%d %B %Y"), ". References available on request.", sep = "")
+```
+
+Main
+================================================================================
+
+`r cv_name` {#title}
+--------------------------------------------------------------------------------
+
+### Biostatistician & Epidemiologist · Reproducible quantitative evidence for public health, nutrition and clinical research
+
+Medical doctor and biostatistician (second-degree specialist, PhD in Medical Sciences) with 20 years turning complex health data into decision-ready evidence. Recent WFP work: analysis of a national household income and expenditure survey to estimate apparent micronutrient intake and model large-scale food fortification scenarios, delivered as a reproducible R pipeline and an e-learning platform. Background in clinical trial statistics and regulatory review.
+
+Experience {data-icon=suitcase}
+--------------------------------------------------------------------------------
+
+```{r experience, results='asis', echo=FALSE}
+for (x in cv$experience) {
+  period <- if (is.null(x$end)) paste0(x$start, " - present") else if (identical(x$start, x$end)) x$start else paste(x$start, x$end, sep = " - ")
+  cat("\n### ", x$role, "\n\n", x$organization, "\n\n", x$location, "\n\n", period, "\n", sep = "")
+  if (length(x$highlights)) {
+    for (h in x$highlights) cat("\n- ", h, sep = "")
+    cat("\n")
+  }
+}
+```
+
+Education {data-icon=graduation-cap data-concise=true}
+--------------------------------------------------------------------------------
+
+```{r education, results='asis', echo=FALSE}
+for (x in cv$education) {
+  cat("\n### ", x$qualification, "\n\n", x$institution, "\n\n", x$location, "\n\n", x$year, "\n", sep = "")
+  if (!is.null(x$thesis)) cat("\nThesis: ", x$thesis, "\n", sep = "")
+}
+```
+
+Awards {data-icon=trophy data-concise=true}
+--------------------------------------------------------------------------------
+
+```{r awards, results='asis', echo=FALSE}
+for (x in cv$awards) {
+  cat("\n### ", x$name, "\n\n", if (is.null(x$organization)) "" else x$organization, "\n\n", if (is.null(x$description)) "" else x$description, "\n\n", x$year, "\n", sep = "")
+}
+```
+
+Selected publications {data-icon=book}
+--------------------------------------------------------------------------------
+
+```{r publications, results='asis', echo=FALSE}
+for (x in cv$publications) {
+  cat("\n### ", x$title, "\n\n", x$venue, "\n\n", if (is.null(x$doi)) "" else paste0("doi:", x$doi), "\n\n", x$year, "\n", sep = "")
+}
+```
