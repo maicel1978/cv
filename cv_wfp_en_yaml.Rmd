@@ -47,27 +47,21 @@ Skills {#skills}
 --------------------------------------------------------------------------------
 
 ```{r skills, results='asis', echo=FALSE}
-for (x in cv$skills) {
-  cat("- **", x$label, ":** ", x$description, "\n", sep = "")
-}
+for (x in cv$skills) cat("- **", x$label, ":** ", x$description, "\n", sep = "")
 ```
 
 Languages {#languages}
 --------------------------------------------------------------------------------
 
 ```{r languages, results='asis', echo=FALSE}
-for (x in cv$languages) {
-  cat("- ", x$language, ": ", x$proficiency, "\n", sep = "")
-}
+for (x in cv$languages) cat("- ", x$language, ": ", x$proficiency, "\n", sep = "")
 ```
 
 Disclaimer {#disclaimer}
 --------------------------------------------------------------------------------
 
 ```{r draft-warning, results='asis', echo=FALSE}
-if (cv$mode == "draft") {
-  cat("**DRAFT — includes information pending verification. Do not submit as a final CV.**\n\n")
-}
+if (cv$mode == "draft") cat("**DRAFT — includes information pending verification. Do not submit as a final CV.**\n\n")
 cat("Last updated on ", format(Sys.Date(), "%d %B %Y"), ". References available on request.", sep = "")
 ```
 
@@ -77,9 +71,11 @@ Main
 `r cv_name` {#title}
 --------------------------------------------------------------------------------
 
-### Biostatistician & Epidemiologist · Reproducible quantitative evidence for public health, nutrition and clinical research
-
-Medical doctor and biostatistician (second-degree specialist, PhD in Medical Sciences) with 20 years turning complex health data into decision-ready evidence. Recent WFP work: analysis of a national household income and expenditure survey to estimate apparent micronutrient intake and model large-scale food fortification scenarios, delivered as a reproducible R pipeline and an e-learning platform. Background in clinical trial statistics and regulatory review.
+```{r editorial, results='asis', echo=FALSE}
+if (!is.null(cv$editorial)) {
+  cat("### ", cv$editorial$headline, "\n\n", cv$editorial$summary, "\n", sep = "")
+}
+```
 
 Experience {data-icon=suitcase}
 --------------------------------------------------------------------------------

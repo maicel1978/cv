@@ -94,21 +94,21 @@ load_cv_data <- function(
     x[vapply(x, is_eligible, logical(1))]
   }
 
-  if (mode == "final") {
-    empty_sections <- names(selected)[vapply(selected, length, integer(1)) == 0L]
-    if (length(empty_sections)) {
-      warning(
-        "El perfil final no contiene registros confirmados en: ",
-        paste(empty_sections, collapse = ", "),
-        ". Revise los datos antes de publicar.",
-        call. = FALSE
-      )
-    }
+  editorial <- profile$editorial
+  if (!is.null(editorial) && !is_eligible(editorial)) editorial <- NULL
+
+  if (mode == "final" &&
+      !any(c("professional_name", "full_name") %in% names(identity))) {
+    stop(
+      "No se puede generar un CV final: el nombre profesional aún no está confirmado.",
+      call. = FALSE
+    )
   }
 
   structure(
     list(
       profile = profile,
+      editorial = editorial,
       mode = mode,
       identity = identity,
       experience = selected$experience,
