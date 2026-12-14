@@ -57,12 +57,8 @@ Languages {#languages}
 for (x in cv$languages) cat("- ", x$language, ": ", x$proficiency, "\n", sep = "")
 ```
 
-Disclaimer {#disclaimer}
---------------------------------------------------------------------------------
-
-```{r draft-warning, results='asis', echo=FALSE}
-if (cv$mode == "draft") cat("**DRAFT — includes information pending verification. Do not submit as a final CV.**\n\n")
-cat("Last updated on ", format(Sys.Date(), "%d %B %Y"), ". References available on request.", sep = "")
+```{r sidebar-date, results='asis', echo=FALSE}
+cat("\n\n<small>Last updated: ", format(Sys.Date(), "%d %B %Y"), "</small>\n", sep = "")
 ```
 
 Main
@@ -73,7 +69,10 @@ Main
 
 ```{r editorial, results='asis', echo=FALSE}
 if (!is.null(cv$editorial)) {
-  cat("### ", cv$editorial$headline, "\n\n", cv$editorial$summary, "\n", sep = "")
+  cat("### ", cv$editorial$headline, "\n\n", cv$editorial$summary, "\n\n", sep = "")
+}
+if (cv$mode == "draft") {
+  cat("> **DRAFT — includes information pending verification. Do not submit as a final CV.**\n\n")
 }
 ```
 
@@ -82,12 +81,15 @@ Experience {data-icon=suitcase}
 
 ```{r experience, results='asis', echo=FALSE}
 for (x in cv$experience) {
-  period <- if (is.null(x$end)) paste0(x$start, " - present") else if (identical(x$start, x$end)) x$start else paste(x$start, x$end, sep = " - ")
-  cat("\n### ", x$role, "\n\n", x$organization, "\n\n", x$location, "\n\n", period, "\n", sep = "")
+  period <- if (is.null(x$end)) paste0(x$start, "–present") else if (identical(x$start, x$end)) as.character(x$start) else paste(x$start, x$end, sep = "–")
+  cat("\n### ", x$role, "\n", x$organization, " · ", period, "\n", sep = "")
+  if (!is.null(x$location) && nzchar(x$location)) cat(" · ", x$location, sep = "")
+  cat("\n")
   if (length(x$highlights)) {
-    for (h in x$highlights) cat("\n- ", h, sep = "")
     cat("\n")
+    for (h in x$highlights) cat("- ", h, "\n", sep = "")
   }
+  cat("\n")
 }
 ```
 
@@ -96,8 +98,11 @@ Education {data-icon=graduation-cap data-concise=true}
 
 ```{r education, results='asis', echo=FALSE}
 for (x in cv$education) {
-  cat("\n### ", x$qualification, "\n\n", x$institution, "\n\n", x$location, "\n\n", x$year, "\n", sep = "")
+  cat("\n### ", x$qualification, "\n", x$institution, " · ", x$year, sep = "")
+  if (!is.null(x$location) && nzchar(x$location)) cat(" · ", x$location, sep = "")
+  cat("\n")
   if (!is.null(x$thesis)) cat("\nThesis: ", x$thesis, "\n", sep = "")
+  cat("\n")
 }
 ```
 
@@ -106,7 +111,12 @@ Awards {data-icon=trophy data-concise=true}
 
 ```{r awards, results='asis', echo=FALSE}
 for (x in cv$awards) {
-  cat("\n### ", x$name, "\n\n", if (is.null(x$organization)) "" else x$organization, "\n\n", if (is.null(x$description)) "" else x$description, "\n\n", x$year, "\n", sep = "")
+  cat("\n### ", x$name, "\n", sep = "")
+  details <- c(x$organization, x$year)
+  details <- details[!vapply(details, is.null, logical(1))]
+  cat(paste(details, collapse = " · "), "\n")
+  if (!is.null(x$description)) cat(x$description, "\n")
+  cat("\n")
 }
 ```
 
@@ -115,6 +125,8 @@ Selected publications {data-icon=book}
 
 ```{r publications, results='asis', echo=FALSE}
 for (x in cv$publications) {
-  cat("\n### ", x$title, "\n\n", x$venue, "\n\n", if (is.null(x$doi)) "" else paste0("doi:", x$doi), "\n\n", x$year, "\n", sep = "")
+  cat("\n### ", x$title, "\n", x$venue, " · ", x$year, sep = "")
+  if (!is.null(x$doi) && nzchar(x$doi)) cat("\nDOI: ", x$doi, sep = "")
+  cat("\n")
 }
 ```
