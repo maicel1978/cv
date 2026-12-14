@@ -1,0 +1,46 @@
+# Formación candidata extraída del CV actual. Verificar denominaciones oficiales.
+education:
+  - id: phd-medical-sciences
+    qualification: "PhD in Medical Sciences"
+    institution: "University of Medical Sciences of Havana"
+    location: "Havana"
+    year: 2025
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+    notes:
+      - "Verificar denominación oficial del grado y universidad expedidora."
+  - id: specialist-biostatistics-second-degree
+    qualification: "Second-degree Specialist in Biostatistics"
+    institution: "National School of Public Health (ENSAP)"
+    location: "Havana"
+    year: 2023
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: specialist-biostatistics-first-degree
+    qualification: "First-degree Specialist in Biostatistics"
+    institution: "National School of Public Health (ENSAP)"
+    location: "Havana"
+    year: 2008
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: msc-health-informatics
+    qualification: "MSc in Health Informatics"
+    institution: "Centre for Cybernetics Applied to Medicine (CECAM)"
+    location: "Havana"
+    year: 2007
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: doctor-of-medicine
+    qualification: "Doctor of Medicine"
+    institution: "Faculty of Medical Sciences of Cienfuegos (branch of ISCM Villa Clara)"
+    location: "Cienfuegos"
+    year: 2003
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+    notes:
+      - "Confirmar la denominación institucional histórica que debe figurar."
