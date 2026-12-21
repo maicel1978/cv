@@ -8,6 +8,8 @@ output:
     css: [resume, custom.css]
 ---
 
+> **ARCHIVED TEMPLATE — NOT THE CURRENT CV.** This file preserves an earlier hand-maintained version. Update `data/*.yml` and build with `R/build_cv.R`; see `README.md`.
+
 Aside
 ================================================================================
 

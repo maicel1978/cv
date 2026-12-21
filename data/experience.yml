@@ -9,7 +9,18 @@ experience:
     end: "2026"
     status: por_verificar
     visibility: public
-    source: "cv_wfp_en.Rmd"
+    source: "https://bioestadisticaedu.com/experience/"
+    highlights:
+      en:
+        - "Delivered an early feasibility assessment of the 2018 National Household Income and Expenditure Survey (ENGIH) for nutrition analysis, followed by micronutrient intake analysis."
+        - "Built a reproducible R pipeline to estimate the potential contribution of national standards, WHO-recommended levels and rice fortification to iron, folate, zinc and vitamin A adequacy."
+        - "Identified a survey section recording weights rather than consumed quantities, preventing a biased intake estimate."
+        - "Designed an e-learning platform with modular R code, scripts and question banks; presented results to WFP teams and partners."
+      es:
+        - "Realizó una evaluación inicial de la viabilidad de la Encuesta Nacional de Ingresos y Gastos de los Hogares de 2018 (ENGIH) para análisis nutricional y un análisis posterior de ingesta de micronutrientes."
+        - "Desarrolló un flujo reproducible en R para estimar la contribución potencial de las normas nacionales, los niveles recomendados por la OMS y la fortificación del arroz a la adecuación de hierro, folato, zinc y vitamina A."
+        - "Identificó una sección de la encuesta que registraba pesos y no cantidades consumidas, evitando una estimación sesgada de la ingesta."
+        - "Diseñó una plataforma de aprendizaje electrónico con código modular en R, guiones y bancos de preguntas; presentó resultados a equipos del PMA y sus socios."
     notes:
       - "Confirmar título contractual exacto y fechas."
       - "Confirmar alcance y formulación de los productos descritos."
@@ -21,7 +32,12 @@ experience:
     end: null
     status: por_verificar
     visibility: public
-    source: "cv_wfp_en.Rmd"
+    source: "https://bioestadisticaedu.com/experience/"
+    highlights:
+      en:
+        - "Critically evaluated clinical-trial protocols and results to support regulatory decisions."
+      es:
+        - "Evaluó críticamente protocolos y resultados de ensayos clínicos para apoyar decisiones regulatorias."
     notes:
       - "Precisar que la función comprende revisión de protocolos e informes finales de estudios clínicos, si corresponde."
   - id: ensap-assistant-professor
@@ -32,7 +48,12 @@ experience:
     end: null
     status: por_verificar
     visibility: public
-    source: "cv_wfp_en.Rmd"
+    source: "https://bioestadisticaedu.com/experience/"
+    highlights:
+      en:
+        - "Teaches statistical methods for public health and the design and conduct of clinical trials."
+      es:
+        - "Imparte métodos estadísticos para salud pública y diseño y ejecución de ensayos clínicos."
   - id: cencec-statistical-analysis
     role: "Head of Statistical Analysis"
     organization: "National Coordinating Centre for Clinical Trials (CENCEC)"
@@ -41,7 +62,12 @@ experience:
     end: "2022"
     status: por_verificar
     visibility: public
-    source: "cv_wfp_en.Rmd"
+    source: "https://bioestadisticaedu.com/experience/"
+    highlights:
+      en:
+        - "Prepared statistical analysis plans, sample-size calculations, randomisation and analyses for efficacy and safety trials of medicines and biotechnology products."
+      es:
+        - "Preparó planes de análisis estadístico, cálculos de tamaño de muestra, aleatorización y análisis para ensayos de eficacia y seguridad de medicamentos y productos biotecnológicos."
   - id: mission-jose-gregorio-hernandez
     role: "Statistician and Head of Research"
     organization: "Dr. José Gregorio Hernández Mission"
@@ -50,7 +76,12 @@ experience:
     end: "2013"
     status: por_verificar
     visibility: public
-    source: "cv_wfp_en.Rmd"
+    source: "https://bioestadisticaedu.com/experience/"
+    highlights:
+      en:
+        - "Worked as statistician on the national Comprehensive Study of Persons with Disabilities and led research design and conduct at the National Centre of Medical Genetics."
+      es:
+        - "Se desempeñó como estadístico en el Estudio Nacional de Personas con Discapacidad y dirigió el diseño y la ejecución de investigaciones en el Centro Nacional de Genética Médica."
   - id: cecam-lecturer
     role: "Lecturer"
     organization: "Centre for Cybernetics Applied to Medicine (CECAM)"
@@ -59,6 +90,11 @@ experience:
     end: "2010"
     status: por_verificar
     visibility: public
-    source: "cv_wfp_en.Rmd"
+    source: "https://bioestadisticaedu.com/experience/"
+    highlights:
+      en:
+        - "Taught advanced courses on artificial intelligence in health sciences and developed predictive models for epidemiological analysis."
+      es:
+        - "Impartió cursos avanzados de inteligencia artificial en ciencias de la salud y desarrolló modelos predictivos para análisis epidemiológico."
     notes:
       - "El CV actual incluye una aclaración temática entre paréntesis; confirmar si describe el cargo o actividades puntuales."

@@ -1,0 +1,43 @@
+profile:
+  id: clinical-trials
+  label:
+    en: "Clinical trials and biostatistics"
+    es: "Ensayos clínicos y bioestadística"
+  description:
+    en: "Clinical research, trial review, biostatistics and regulatory work."
+    es: "Investigación clínica, revisión de ensayos, bioestadística y trabajo regulatorio."
+  summary:
+    en: "Medical doctor and biostatistician with experience in clinical-trial design and analysis, regulatory review, prediction models and teaching."
+    es: "Médico y bioestadístico con experiencia en diseño y análisis de ensayos clínicos, revisión regulatoria, modelos de predicción y docencia."
+  skills:
+    en:
+      - "Clinical-trial design and analysis"
+      - "Statistical analysis plans and sample size"
+      - "Regulatory review of clinical evidence"
+      - "Clinical prediction models"
+    es:
+      - "Diseño y análisis de ensayos clínicos"
+      - "Planes de análisis estadístico y tamaño de muestra"
+      - "Revisión regulatoria de evidencia clínica"
+      - "Modelos de predicción clínica"
+  include:
+    experience:
+      - cecmed-clinical-trials-reviewer
+      - ensap-assistant-professor
+      - cencec-statistical-analysis
+      - cecam-lecturer
+    education:
+      - phd-medical-sciences
+      - specialist-biostatistics-second-degree
+      - specialist-biostatistics-first-degree
+      - msc-health-informatics
+      - doctor-of-medicine
+    publications:
+      - clinical-prediction-models-covid-2023
+      - policosanol-metabolic-syndrome-2020
+    awards:
+      - hombres-de-ciencia-2021
+      - edusoft-grand-prize-2003
+  selection_policy:
+    exclude_visibility: [private, restricted, no_publicable]
+  note: "Selección inicial: verificar pertinencia y datos."

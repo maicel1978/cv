@@ -1,8 +1,25 @@
-# Perfil de selección; todavía no genera documentos.
 profile:
   id: international
-  label: "International general"
-  description: "Perfil internacional general; selección provisional."
+  label:
+    en: "International general"
+    es: "Perfil internacional general"
+  description:
+    en: "General profile for international public-health opportunities."
+    es: "Perfil general para oportunidades internacionales en salud pública."
+  summary:
+    en: "Medical doctor and biostatistician with experience in public health, nutrition, clinical research, statistical methods and capacity strengthening."
+    es: "Médico y bioestadístico con experiencia en salud pública, nutrición, investigación clínica, métodos estadísticos y fortalecimiento de capacidades."
+  skills:
+    en:
+      - "Complex survey analysis and nutrition"
+      - "Biostatistics and clinical research"
+      - "Reproducible analysis in R"
+      - "Teaching and capacity strengthening"
+    es:
+      - "Análisis de encuestas complejas y nutrición"
+      - "Bioestadística e investigación clínica"
+      - "Análisis reproducible en R"
+      - "Docencia y fortalecimiento de capacidades"
   include:
     experience:
       - wfp-consultancy-2026
@@ -17,10 +34,16 @@ profile:
       - specialist-biostatistics-first-degree
       - msc-health-informatics
       - doctor-of-medicine
+    publications:
+      - ai-knowledge-cuban-health-professionals-2026
+      - clinical-prediction-models-covid-2023
+      - policosanol-metabolic-syndrome-2020
+    awards:
+      - hombres-de-ciencia-2021
+      - edusoft-grand-prize-2003
   selection_policy:
-    require_status:
-      - confirmado
     exclude_visibility:
       - private
       - restricted
-  note: "No es todavía un perfil de producción: la mayoría de los registros siguen por verificar."
+      - no_publicable
+  note: "Revisar traducciones y datos antes de usar. La versión draft es solo para revisión."

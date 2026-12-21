@@ -1,0 +1,96 @@
+# Traducciones de presentación. Los títulos de publicaciones se conservan en su idioma original.
+es:
+  labels:
+    cv: "Currículum vítae"
+    draft: "BORRADOR — contiene datos no verificados"
+    verified: "Versión con datos confirmados"
+    contact: "Contacto"
+    profile: "Perfil profesional"
+    experience: "Experiencia profesional"
+    education: "Formación académica"
+    publications: "Publicaciones seleccionadas"
+    awards: "Reconocimientos"
+    present: "Actualidad"
+    location: "Ubicación"
+    languages: "Idiomas"
+    skills: "Competencias"
+    status_note: "Referencias y fechas deben confirmarse antes de enviar este documento."
+    website: "Sitio web"
+  identity:
+    location: "La Habana, Cuba"
+  experience:
+    wfp-consultancy-2026:
+      role: "Consultor de Políticas y Programas (Nutrición)"
+      organization: "Programa Mundial de Alimentos, Oficina de País en República Dominicana"
+      location: "Santo Domingo"
+    cecmed-clinical-trials-reviewer:
+      role: "Revisor de ensayos clínicos"
+      organization: "Centro para el Control Estatal de Medicamentos, Equipos y Dispositivos Médicos (CECMED)"
+      location: "La Habana"
+    ensap-assistant-professor:
+      role: "Profesor auxiliar de Bioestadística"
+      organization: "Escuela Nacional de Salud Pública (ENSAP)"
+      location: "La Habana"
+    cencec-statistical-analysis:
+      role: "Jefe de Análisis Estadístico"
+      organization: "Centro Nacional Coordinador de Ensayos Clínicos (CENCEC)"
+      location: "La Habana"
+    mission-jose-gregorio-hernandez:
+      role: "Estadístico y jefe de Investigación"
+      organization: "Misión Dr. José Gregorio Hernández"
+      location: "Venezuela"
+    cecam-lecturer:
+      role: "Docente"
+      organization: "Centro de Cibernética Aplicada a la Medicina (CECAM)"
+      location: "La Habana"
+  education:
+    phd-medical-sciences:
+      qualification: "Doctor en Ciencias Médicas"
+      institution: "Universidad de Ciencias Médicas de La Habana"
+      location: "La Habana"
+      thesis: "Modelos de predicción clínica del riesgo de mortalidad por COVID-19."
+    specialist-biostatistics-second-degree:
+      qualification: "Especialista de segundo grado en Bioestadística"
+      institution: "Escuela Nacional de Salud Pública (ENSAP)"
+      location: "La Habana"
+    specialist-biostatistics-first-degree:
+      qualification: "Especialista de primer grado en Bioestadística"
+      institution: "Escuela Nacional de Salud Pública (ENSAP)"
+      location: "La Habana"
+    msc-health-informatics:
+      qualification: "Máster en Informática en Salud"
+      institution: "Centro de Cibernética Aplicada a la Medicina (CECAM)"
+      location: "La Habana"
+    doctor-of-medicine:
+      qualification: "Doctor en Medicina"
+      institution: "Facultad de Ciencias Médicas de Cienfuegos (filial del ISCM de Villa Clara)"
+      location: "Cienfuegos"
+  awards:
+    hombres-de-ciencia-2021:
+      name: "Sello «Hombres de Ciencia»"
+      organization: "Sindicato Nacional de Trabajadores de la Salud"
+      description: "Por la evaluación de medicamentos y candidatos vacunales durante la COVID-19"
+    edusoft-grand-prize-2003:
+      name: "Gran Premio Edusoft; mención del Premio Anual de Salud; premio de investigador estudiantil"
+      description: "Por SiMed, software de simulación de casos para la formación médica"
+en:
+  labels:
+    cv: "Curriculum vitae"
+    draft: "DRAFT — includes unverified information"
+    verified: "Version with confirmed information"
+    contact: "Contact"
+    profile: "Professional profile"
+    experience: "Professional experience"
+    education: "Education"
+    publications: "Selected publications"
+    awards: "Awards"
+    present: "Present"
+    location: "Location"
+    languages: "Languages"
+    skills: "Skills"
+    status_note: "Please verify references and dates before submitting this document."
+  identity:
+    location: "Havana, Cuba"
+  experience: {}
+  education: {}
+  awards: {}

@@ -1,50 +1,37 @@
-# Revisión de la primera entrega (F0–F1)
+# Revisión de datos curriculares
 
-Esta rama contiene una primera estructura de datos curriculares y una validación
-estructural mínima. Está pensada para revisión humana; no es todavía un generador
-de CV ni una versión lista para fusionar.
+Los datos YAML son candidatos derivados de una versión anterior del CV y no han sido verificados de forma independiente. El generador y la automatización ya existen, pero esto **no** convierte los datos en hechos confirmados.
 
-## Qué revisar
+## Revisar antes de enviar una candidatura
 
-1. **Identidad y contacto:** `data/master.yml`.
-2. **Experiencia:** `data/experience.yml`; comprobar cargo, institución, fechas y descripción.
-3. **Formación:** `data/education.yml`; comprobar denominaciones oficiales y años.
-4. **Publicaciones y premios:** `data/publications.yml` y `data/awards.yml`; completar o corregir los datos bibliográficos.
-5. **Perfil internacional:** `profiles/international.yml`; es una selección inicial, no una decisión definitiva.
-6. **Reglas:** `data/data_dictionary.yml`.
+1. Identidad, nombre preferido y contacto: `data/master.yml`.
+2. Cargos, organizaciones, fechas y logros: `data/experience.yml`; contrastar con <https://bioestadisticaedu.com/experience/>.
+3. Formación y tesis: `data/education.yml`.
+4. Referencias bibliográficas completas y DOI: `data/publications.yml`; contrastar con fuentes editoriales y el perfil de Google Scholar.
+5. Premios y nombres institucionales: `data/awards.yml`.
+6. Traducciones y selección por escenario: `data/translations.yml` y `profiles/*.yml`.
 
-## Convenciones
+## Estados
 
-- `por_verificar`: procede del CV anterior, pero no se ha contrastado.
-- `pendiente`: falta el dato o la decisión.
-- `confirmado`: solo después de revisar una fuente documental adecuada.
-- `visibility: public` no significa que el dato esté confirmado.
-- No se incluyó fecha de nacimiento, teléfono ni identificadores privados.
-- El ORCID se dejó vacío deliberadamente hasta verificarlo.
+- `por_verificar`: candidato importado de un CV anterior u otra fuente no contrastada.
+- `documentado_no_verificado`: existe un documento de respaldo, falta comprobarlo.
+- `confirmado`: revisado por el usuario frente a una fuente adecuada.
+- `pendiente`: falta dato o decisión; no se incluye en los borradores.
+- `no_publicable`: no se debe mostrar en salidas.
 
-## Cómo ejecutar la comprobación
+`visibility: public` no equivale a confirmación factual. No guardes datos privados en un repositorio público: la etiqueta del YAML no protege el archivo.
 
-Desde la raíz del repositorio en RStudio:
+## Validar y generar
 
 ```r
-install.packages("yaml") # solo si no está instalado
-source("R/check_cv_data.R")
-check_cv_data()
+install.packages(c("yaml", "pagedown"))
+source("R/check_cv_data.R"); check_cv_data()
 ```
 
-La comprobación revisa estructura, identificadores, estados y visibilidad. No
-comprueba la veracidad de la información ni genera un documento.
+En Terminal de RStudio:
 
-## Criterio para aceptar esta entrega
+```sh
+Rscript R/build_cv.R --profile international --lang es --mode draft --format html
+```
 
-Antes de fusionar, revisar los datos y corregir las discrepancias evidentes.
-No es necesario completar ahora toda la bibliografía: puede permanecer pendiente,
-pero debe quedar explícitamente identificada. No activar todavía publicación,
-GitHub Actions, IA ni generación de DOCX/PDF.
-
-## Archivos de esta entrega
-
-- `data/`: datos candidatos y diccionario.
-- `profiles/`: selección inicial para un perfil.
-- `R/check_cv_data.R`: validación estructural.
-- `docs/`: guía de revisión.
+`draft` genera un documento marcado para revisión. `confirmed` solo funciona al confirmar el nombre y tener registros confirmados para el perfil. En GitHub Actions se puede ejecutar manualmente para descargar HTML y PDF; no hay publicación automática ni sincronización directa de las páginas externas.

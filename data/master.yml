@@ -3,6 +3,38 @@
 # verificación independiente. Revisar status y source antes de usar en un CV.
 schema_version: "0.1"
 
+languages:
+  - id: spanish
+    name:
+      en: "Spanish"
+      es: "Español"
+    proficiency:
+      en: "Native"
+      es: "Lengua materna"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: english
+    name:
+      en: "English"
+      es: "Inglés"
+    proficiency:
+      en: "Working knowledge"
+      es: "Conocimiento funcional"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+  - id: portuguese
+    name:
+      en: "Portuguese"
+      es: "Portugués"
+    proficiency:
+      en: "Basic"
+      es: "Básico"
+    status: por_verificar
+    visibility: public
+    source: "cv_wfp_en.Rmd"
+
 identity:
   full_name:
     value: "Maicel Eugenio Monzón Pérez"
