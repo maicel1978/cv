@@ -8,7 +8,8 @@ check_cv_data <- function(data_dir = "data") {
 
   files <- c(
     "master.yml", "experience.yml", "education.yml",
-    "publications.yml", "awards.yml", "data_dictionary.yml"
+    "publications.yml", "awards.yml", "data_dictionary.yml",
+    "translations.yml"
   )
   paths <- file.path(data_dir, files)
   missing <- paths[!file.exists(paths)]
@@ -68,6 +69,28 @@ check_cv_data <- function(data_dir = "data") {
     }
   }
 
+  languages <- docs[["master.yml"]]$languages
+  if (is.null(languages) || !is.list(languages) || !length(languages)) {
+    errors <- c(errors, "master.yml debe contener una lista 'languages'")
+  } else {
+    language_ids <- vapply(languages, function(x) if (is.null(x$id)) "" else as.character(x$id), character(1))
+    if (any(!nzchar(language_ids)) || anyDuplicated(language_ids)) {
+      errors <- c(errors, "languages contiene IDs vacíos o duplicados")
+    }
+    for (i in seq_along(languages)) {
+      entry <- languages[[i]]
+      if (is.null(entry$status) || !entry$status %in% allowed_status) {
+        errors <- c(errors, paste("languages", language_ids[i], "tiene status inválido"))
+      }
+      if (is.null(entry$visibility) || !entry$visibility %in% allowed_visibility) {
+        errors <- c(errors, paste("languages", language_ids[i], "tiene visibility inválida"))
+      }
+      if (is.null(entry$source) || !nzchar(entry$source)) {
+        errors <- c(errors, paste("languages", language_ids[i], "no declara source"))
+      }
+    }
+  }
+
   for (collection_name in names(collections)) {
     records <- collections[[collection_name]]
     if (is.null(records)) next
@@ -105,10 +128,51 @@ check_cv_data <- function(data_dir = "data") {
     }
   }
 
+  # Validate that scenario files only refer to IDs present in the master data.
+  profile_files <- list.files("profiles", pattern = "\\.yml$", full.names = TRUE)
+  if (!length(profile_files)) {
+    errors <- c(errors, "No hay perfiles en profiles/")
+  } else {
+    known_ids <- lapply(collections, function(records) {
+      if (is.null(records)) character() else vapply(records, function(x) if (is.null(x$id)) "" else as.character(x$id), character(1))
+    })
+    for (profile_file in profile_files) {
+      profile_doc <- tryCatch(yaml::read_yaml(profile_file), error = function(e) NULL)
+      profile <- profile_doc$profile
+      if (is.null(profile) || is.null(profile$include)) {
+        errors <- c(errors, paste(basename(profile_file), "no contiene profile.include"))
+        next
+      }
+      for (section in names(profile$include)) {
+        if (!section %in% names(known_ids)) {
+          errors <- c(errors, paste(basename(profile_file), "incluye una sección desconocida:", section))
+          next
+        }
+        requested <- as.character(unlist(profile$include[[section]], use.names = FALSE))
+        unknown <- setdiff(requested, known_ids[[section]])
+        if (length(unknown)) {
+          errors <- c(errors, paste(basename(profile_file), section, "referencia IDs inexistentes:", paste(unknown, collapse = ", ")))
+        }
+      }
+      for (language in c("en", "es")) {
+        if (is.null(profile$label[[language]]) || is.null(profile$summary[[language]])) {
+          errors <- c(errors, paste(basename(profile_file), "requiere label y summary en", language))
+        }
+      }
+    }
+  }
+
+  translations <- docs[["translations.yml"]]
+  for (language in c("en", "es")) {
+    if (is.null(translations[[language]]$labels)) {
+      errors <- c(errors, paste("translations.yml no contiene labels para", language))
+    }
+  }
+
   if (length(errors)) {
     stop(paste(errors, collapse = "\n"), call. = FALSE)
   }
 
-  message("Estructura YAML válida. Esto no certifica la exactitud de los datos.")
+  message("Estructura y referencias de perfiles válidas. Esto no certifica la exactitud de los datos.")
   invisible(TRUE)
 }

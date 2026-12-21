@@ -1,0 +1,4 @@
+# Generated CV files are local/CI outputs, never committed by default.
+build/
+build-smoke/
+.Rproj.user/

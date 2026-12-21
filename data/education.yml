@@ -5,6 +5,7 @@ education:
     institution: "University of Medical Sciences of Havana"
     location: "Havana"
     year: 2025
+    thesis: "Clinical prediction models for COVID-19 mortality risk."
     status: por_verificar
     visibility: public
     source: "cv_wfp_en.Rmd"

@@ -1,0 +1,42 @@
+profile:
+  id: nutrition
+  label:
+    en: "Nutrition and household surveys"
+    es: "Nutrición y encuestas de hogares"
+  description:
+    en: "Nutrition analysis, household surveys and food-fortification work."
+    es: "Análisis nutricional, encuestas de hogares y fortificación de alimentos."
+  summary:
+    en: "Biostatistician and epidemiologist focused on nutrition evidence, household survey analysis and reproducible methods for public-health decisions."
+    es: "Bioestadístico y epidemiólogo enfocado en evidencia nutricional, análisis de encuestas de hogares y métodos reproducibles para apoyar decisiones de salud pública."
+  skills:
+    en:
+      - "Household survey analysis"
+      - "Micronutrient intake and adequacy"
+      - "Food-fortification scenarios"
+      - "Reproducible R workflows"
+    es:
+      - "Análisis de encuestas de hogares"
+      - "Ingesta y adecuación de micronutrientes"
+      - "Escenarios de fortificación de alimentos"
+      - "Flujos reproducibles en R"
+  include:
+    experience:
+      - wfp-consultancy-2026
+      - ensap-assistant-professor
+      - cencec-statistical-analysis
+    education:
+      - phd-medical-sciences
+      - specialist-biostatistics-second-degree
+      - specialist-biostatistics-first-degree
+      - msc-health-informatics
+      - doctor-of-medicine
+    publications:
+      - ai-knowledge-cuban-health-professionals-2026
+      - clinical-prediction-models-covid-2023
+      - policosanol-metabolic-syndrome-2020
+    awards:
+      - hombres-de-ciencia-2021
+  selection_policy:
+    exclude_visibility: [private, restricted, no_publicable]
+  note: "Selección inicial: verificar pertinencia y datos."

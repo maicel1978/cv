@@ -8,7 +8,7 @@ publications:
     doi: "10.1007/978-3-031-99699-3_4"
     status: por_verificar
     visibility: public
-    source: "cv_wfp_en.Rmd"
+    source: "https://scholar.google.com/citations?user=eWid-9gAAAAJ&hl=es"
     notes:
       - "Verificar autores, título, volumen y DOI en la fuente editorial."
   - id: clinical-prediction-models-covid-2023
@@ -17,7 +17,7 @@ publications:
     year: 2023
     status: por_verificar
     visibility: public
-    source: "cv_wfp_en.Rmd"
+    source: "https://scholar.google.com/citations?user=eWid-9gAAAAJ&hl=es"
     notes:
       - "Completar autores, DOI/URL y datos bibliográficos."
   - id: policosanol-metabolic-syndrome-2020
@@ -26,6 +26,6 @@ publications:
     year: 2020
     status: por_verificar
     visibility: public
-    source: "cv_wfp_en.Rmd"
+    source: "https://scholar.google.com/citations?user=eWid-9gAAAAJ&hl=es"
     notes:
       - "Completar autores y DOI/URL."
